@@ -16,17 +16,26 @@
         "clientArea": "Client Area",
         "requestDemo": "Free diagnostic",
         "services": "Services",
-        "company": "Company"
+        "company": "Company",
+        "expertise": "Expertise",
+        "needs": {
+            "legal": "Structure my business",
+            "accounting": "Manage my accounts and taxes",
+            "payroll": "Manage payroll and HR",
+            "strategy": "Grow my business",
+            "digital": "Implement Odoo and digitize my tools",
+            "recruitment": "Hire staff"
+        }
     },
     "pwa": {
         "install": "Install app",
         "installAria": "Install SOJIF Consulting on this device"
     },
     "hero": {
-        "title": "Business Structuring & Performance Firm",
+        "title": "Structure your business and simplify its operations",
         "subtitle": "Law • Finance • Development",
-        "description": "We support African businesses in their legal structuring, financial performance and digital transformation.",
-        "cta1": "Request a diagnostic",
+        "description": "Based in Dakar, SOJIF helps businesses with corporate law, accounting, tax, HR and digitization.",
+        "cta1": "Request a free diagnostic",
         "cta2": "View expertise",
         "whatsappCta": "Direct WhatsApp",
         "proof": {
@@ -54,7 +63,8 @@
             "departments": "Departments",
             "clients": "Satisfied Clients",
             "support": "Support"
-        }
+        },
+        "whatsappMessage": "Hello SOJIF Consulting, I would like to arrange a free diagnostic."
     },
     "home": {
         "departmentsTitle": "Our 6 Departments of Excellence",
@@ -65,9 +75,9 @@
         "pricingSubtitle": "Packages tailored to every stage of your development",
         "pricingTerms": "Annual and 6-month plans | Condition: 50% deposit upon signing.",
         "evidence": {
-            "label": "Mission proof",
-            "title": "A concrete preview before you commit",
-            "desc": "Each diagnostic produces a decision-ready view: risks, obligations, priorities and the recommended next step. The language stays clear and the deliverables are structured.",
+            "label": "How we work",
+            "title": "What you get from the diagnostic",
+            "desc": "We start with a conversation about your situation, then identify your priorities and recommend the next steps.",
             "cta": "Get a first scope",
             "metrics": {
                 "0": {
@@ -83,21 +93,21 @@
                     "label": "prioritized plan"
                 }
             },
-            "deliverableLabel": "Deliverable preview",
-            "deliverableTitle": "SOJIF diagnostic file",
-            "deliverableDesc": "A concise decision support file to frame legal, tax, HR and digital priorities without unnecessary jargon.",
+            "deliverableLabel": "Illustrative example",
+            "deliverableTitle": "Action plan",
+            "deliverableDesc": "Example for a business updating its contracts, filing obligations and management tools.",
             "documents": {
                 "0": {
-                    "title": "Structuring note",
-                    "meta": "OHADA / bylaws / contracts"
+                    "title": "Review contracts",
+                    "meta": "High priority · week 1"
                 },
                 "1": {
-                    "title": "Compliance calendar",
-                    "meta": "Tax / social / deadlines"
+                    "title": "Schedule filings",
+                    "meta": "High priority · week 2"
                 },
                 "2": {
-                    "title": "Digital & Odoo plan",
-                    "meta": "Processes / training / system access"
+                    "title": "Choose management tools",
+                    "meta": "Decision to prepare · week 3"
                 }
             },
             "checklistLabel": "Included checks",
@@ -174,7 +184,8 @@
             "duration": "Subscription term",
             "annual": "12 months",
             "semiannual": "6 months",
-            "annualBenefits": "Professional website, ERP training and one year of access included."
+            "annualBenefits": "Professional website, ERP training and one year of access included.",
+            "details": "See all included services"
         },
         "packs": {
             "0": {
@@ -827,7 +838,7 @@
         "phoneLabel": "Phone",
         "emailLabel": "Email",
         "formTitle": "Request a free diagnostic",
-        "formHint": "Only your contact details, a subject and your message are required. Company details remain optional.",
+        "formHint": "Enter your email address and tell us what you need. A phone number is optional.",
         "firstName": "First name",
         "lastName": "Last name",
         "email": "Email",
@@ -837,7 +848,7 @@
         "message": "Message",
         "send": "Send message",
         "sending": "Sending...",
-        "success": "Message sent successfully!",
+        "success": "We received your request. We’ll reply by email to discuss the next step.",
         "error": "Error sending. Please try again.",
         "whatsappCta": "Chat on WhatsApp",
         "highlights": {
@@ -899,7 +910,9 @@
             "budgetRequired": "Budget required",
             "selectSubject": "Select a subject",
             "min10": "Minimum 10 characters"
-        }
+        },
+        "phoneOptional": "Phone (optional)",
+        "selectedPlan": "Selected plan: {plan}"
     },
     "client": {
         "loading": "Loading...",

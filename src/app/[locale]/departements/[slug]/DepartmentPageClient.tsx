@@ -158,32 +158,6 @@ export default function DepartmentPageClient({ department, locale }: Props) {
                 </section>
             )}
 
-            {/* Case studies — itère via casesCount */}
-            <section className="section-padding bg-white">
-                <div className="container-custom max-w-4xl">
-                    <h2 className="text-2xl font-bold text-dark mb-8">{t('casesLabel')}</h2>
-                    <div className="space-y-6">
-                        {Array.from({ length: department.casesCount }).map((_, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.1 }}
-                                className="bg-light-gray rounded-2xl p-8"
-                            >
-                                <h3 className="text-lg font-bold text-dark mb-3">
-                                    {t(`departmentsList.${department.slug}.cases.${i}.title`)}
-                                </h3>
-                                <p className="text-dark/70 text-sm leading-relaxed">
-                                    {t(`departmentsList.${department.slug}.cases.${i}.description`)}
-                                </p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {/* CTA */}
             <section className="py-16 gradient-primary">
                 <div className="container-custom text-center">

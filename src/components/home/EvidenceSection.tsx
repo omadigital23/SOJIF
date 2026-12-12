@@ -112,10 +112,10 @@ export default function EvidenceSection() {
                                                 <Icon className="h-5 w-5" aria-hidden="true" />
                                             </div>
                                             <div className="min-w-0">
-                                                <h4 className="truncate text-sm font-black text-dark">
+                                                <h4 className="text-sm font-black text-dark">
                                                     {t(`evidence.documents.${key}.title`)}
                                                 </h4>
-                                                <p className="mt-1 truncate text-xs font-medium text-slate-500">
+                                                <p className="mt-1 text-xs font-medium text-slate-500">
                                                     {t(`evidence.documents.${key}.meta`)}
                                                 </p>
                                             </div>

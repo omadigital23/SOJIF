@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
@@ -25,39 +25,28 @@ const emptyToUndefined = (value: unknown) => (
     value === null || (typeof value === 'string' && value.trim() === '') ? undefined : value
 );
 
-const optionalText = z.preprocess(emptyToUndefined, z.string().optional());
-
 const optionalMinText = (min: number, message: string) => z.preprocess(
     emptyToUndefined,
     z.string().min(min, message).optional()
-);
-
-const optionalEnum = <T extends [string, ...string[]]>(values: T) => z.preprocess(
-    emptyToUndefined,
-    z.enum(values).optional()
 );
 
 const getContactSchema = (t: (key: string) => string) => z.object({
     firstName: z.string().min(2, t('errors.min2')),
     lastName: z.string().min(2, t('errors.min2')),
     email: z.string().email(t('errors.invalidEmail')),
-    phone: z.string().min(8, t('errors.invalidPhone')),
-    company: optionalMinText(2, t('errors.min2')),
-    domain: optionalText,
-    turnover: optionalText,
-    employees: optionalText,
-    challenge: optionalEnum(['tax', 'accounting', 'hr', 'other']),
-    phase: optionalEnum(['creation', 'growth', 'restructuring']),
-    budget: optionalText,
-    meetingPref: optionalEnum(['video', 'inPerson']),
+    phone: optionalMinText(8, t('errors.invalidPhone')),
     subject: z.string().min(1, t('errors.selectSubject')),
     message: z.string().min(10, t('errors.min10')),
 });
 
 type ContactFormData = z.infer<ReturnType<typeof getContactSchema>>;
 
-export default function ContactPageClient() {
+export default function ContactPageClient({ planKey }: { planKey?: string }) {
+    const tHome = useTranslations('home');
     const t = useTranslations('contact');
+    const planName = planKey ? tHome(`packs.${planKey}.name`) + (Number(planKey) < 3 ? ` · ${tHome('billing.annual')}` : '') : undefined;
+    const planSummary = planName ? t('selectedPlan', { plan: planName }) : '';
+    const successRef = useRef<HTMLDivElement>(null);
     const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
     const contactSchema = getContactSchema(t);
     const contactHighlights = [
@@ -72,6 +61,7 @@ export default function ContactPageClient() {
         formState: { errors },
     } = useForm<ContactFormData>({
         resolver: zodResolver(contactSchema),
+        defaultValues: { subject: planName ? 'subscription' : 'general' },
     });
 
     const onSubmit = async (data: ContactFormData) => {
@@ -80,19 +70,23 @@ export default function ContactPageClient() {
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: JSON.stringify({
+                    ...data,
+                    message: planName && data.subject === 'subscription'
+                        ? `${planSummary}\n\n${data.message}`
+                        : data.message,
+                }),
             });
             const result = await res.json();
             if (result.success) {
                 setStatus('success');
                 reset();
+                requestAnimationFrame(() => successRef.current?.focus());
             } else {
                 setStatus('error');
             }
-            setTimeout(() => setStatus('idle'), 5000);
         } catch {
             setStatus('error');
-            setTimeout(() => setStatus('idle'), 5000);
         }
     };
 
@@ -104,24 +98,6 @@ export default function ContactPageClient() {
         { value: 'odooTraining', label: t('subjects.odooTraining') },
         { value: 'recruitment', label: t('subjects.recruitment') },
         { value: 'other', label: t('subjects.other') },
-    ];
-
-    const challenges = [
-        { value: 'tax', label: t('challengeOptions.tax') },
-        { value: 'accounting', label: t('challengeOptions.accounting') },
-        { value: 'hr', label: t('challengeOptions.hr') },
-        { value: 'other', label: t('challengeOptions.other') },
-    ];
-
-    const phases = [
-        { value: 'creation', label: t('phaseOptions.creation') },
-        { value: 'growth', label: t('phaseOptions.growth') },
-        { value: 'restructuring', label: t('phaseOptions.restructuring') },
-    ];
-
-    const meetingPrefs = [
-        { value: 'video', label: t('meetingOptions.video') },
-        { value: 'inPerson', label: t('meetingOptions.inPerson') },
     ];
 
     return (
@@ -152,7 +128,7 @@ export default function ContactPageClient() {
                 <div className="container-custom">
                     <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
                         {/* Info column */}
-                        <div className="lg:col-span-2">
+                        <div className="order-2 lg:order-1 lg:col-span-2">
                             <div className="space-y-8">
                                 {/* Address */}
                                 <div className="flex items-start gap-4">
@@ -238,13 +214,14 @@ export default function ContactPageClient() {
                         </div>
 
                         {/* Form column */}
-                        <div className="lg:col-span-3">
+                        <div className="order-1 lg:order-2 lg:col-span-3">
                             <div className="bg-light-gray rounded-2xl p-6 lg:p-8">
                                 <div className="mb-8">
                                     <h2 className="text-2xl font-bold text-dark">{t('formTitle')}</h2>
                                     <p className="text-sm text-neutral-gray mt-2">{t('formHint')}</p>
                                 </div>
 
+                                {planName && <p className="mb-5 rounded-xl bg-primary/10 px-4 py-3 text-sm font-semibold text-primary">{planSummary}</p>}
                                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
                                     {/* Section: Director & Contact */}
                                     <div className="space-y-6">
@@ -257,6 +234,8 @@ export default function ContactPageClient() {
                                                 <input
                                                     id="contact-firstName"
                                                     {...register('firstName')}
+                                                    autoComplete="given-name"
+                                                    maxLength={50}
                                                     className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
                                                     placeholder={t('firstName')}
                                                 />
@@ -267,6 +246,8 @@ export default function ContactPageClient() {
                                                 <input
                                                     id="contact-lastName"
                                                     {...register('lastName')}
+                                                    autoComplete="family-name"
+                                                    maxLength={50}
                                                     className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
                                                     placeholder={t('lastName')}
                                                 />
@@ -279,6 +260,7 @@ export default function ContactPageClient() {
                                                 <input
                                                     id="contact-email"
                                                     type="email"
+                                                    autoComplete="email"
                                                     {...register('email')}
                                                     className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
                                                     placeholder={t('email')}
@@ -286,10 +268,12 @@ export default function ContactPageClient() {
                                                 {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
                                             </div>
                                             <div>
-                                                <label htmlFor="contact-phone" className="block text-sm font-medium text-dark mb-2">{t('phone')}</label>
+                                                <label htmlFor="contact-phone" className="block text-sm font-medium text-dark mb-2">{t('phoneOptional')}</label>
                                                 <input
                                                     id="contact-phone"
                                                     type="tel"
+                                                    autoComplete="tel"
+                                                    maxLength={20}
                                                     {...register('phone')}
                                                     className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
                                                     placeholder={t('phone')}
@@ -299,158 +283,31 @@ export default function ContactPageClient() {
                                         </div>
                                     </div>
 
-                                    {/* Section: Company Info */}
-                                    <details className="group rounded-xl border border-gray-200 bg-white p-4">
-                                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-dark">
-                                            <span>{t('sectionCompany')}</span>
-                                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary transition-transform group-open:rotate-45">
-                                                +
-                                            </span>
-                                        </summary>
-                                        <div className="mt-6 space-y-6">
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                            <div>
-                                                <label htmlFor="contact-company" className="block text-sm font-medium text-dark mb-2">{t('company')}</label>
-                                                <input
-                                                    id="contact-company"
-                                                    {...register('company')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                    placeholder={t('company')}
-                                                />
-                                                {errors.company && <p className="text-red-500 text-xs mt-1">{errors.company.message}</p>}
-                                            </div>
-                                            <div>
-                                                <label htmlFor="contact-domain" className="block text-sm font-medium text-dark mb-2">{t('domainLabel')}</label>
-                                                <input
-                                                    id="contact-domain"
-                                                    {...register('domain')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                    placeholder={t('placeholders.domain')}
-                                                />
-                                                {errors.domain && <p className="text-red-500 text-xs mt-1">{errors.domain.message}</p>}
-                                            </div>
-                                            </div>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                            <div>
-                                                <label htmlFor="contact-turnover" className="block text-sm font-medium text-dark mb-2">{t('turnoverLabel')}</label>
-                                                <input
-                                                    id="contact-turnover"
-                                                    {...register('turnover')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                    placeholder={t('placeholders.turnover')}
-                                                />
-                                                {errors.turnover && <p className="text-red-500 text-xs mt-1">{errors.turnover.message}</p>}
-                                            </div>
-                                            <div>
-                                                <label htmlFor="contact-employees" className="block text-sm font-medium text-dark mb-2">{t('employeesLabel')}</label>
-                                                <input
-                                                    id="contact-employees"
-                                                    {...register('employees')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                    placeholder={t('placeholders.employees')}
-                                                />
-                                                {errors.employees && <p className="text-red-500 text-xs mt-1">{errors.employees.message}</p>}
-                                            </div>
-                                            </div>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                            <div>
-                                                <label htmlFor="contact-phase" className="block text-sm font-medium text-dark mb-2">{t('phaseLabel')}</label>
-                                                <select
-                                                    id="contact-phase"
-                                                    {...register('phase')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                >
-                                                    <option value="">{t('placeholders.select')}</option>
-                                                    {phases.map((p) => (
-                                                        <option key={p.value} value={p.value}>{p.label}</option>
-                                                    ))}
-                                                </select>
-                                                {errors.phase && <p className="text-red-500 text-xs mt-1">{errors.phase.message}</p>}
-                                            </div>
-                                            <div>
-                                                <label htmlFor="contact-budget" className="block text-sm font-medium text-dark mb-2">{t('budgetLabel')}</label>
-                                                <input
-                                                    id="contact-budget"
-                                                    {...register('budget')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                    placeholder={t('placeholders.budget')}
-                                                />
-                                                {errors.budget && <p className="text-red-500 text-xs mt-1">{errors.budget.message}</p>}
-                                            </div>
-                                            </div>
-                                        </div>
-                                    </details>
-
-                                    {/* Section: Challenge & Project */}
-                                    <div className="space-y-6">
-                                        <h3 className="text-lg font-semibold text-dark border-b border-gray-100 pb-2">
-                                            {t('sectionChallenge')}
-                                        </h3>
-                                        <details className="group rounded-xl border border-gray-200 bg-white p-4">
-                                            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-dark">
-                                                <span>{t('challengeLabel')}</span>
-                                                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary transition-transform group-open:rotate-45">
-                                                    +
-                                                </span>
-                                            </summary>
-                                            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label={t('challengeLabel')}>
-                                                {challenges.map((c) => (
-                                                    <label key={c.value} className="flex items-center gap-3 p-3 border border-gray-100 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors">
-                                                        <input
-                                                            type="radio"
-                                                            value={c.value}
-                                                            {...register('challenge')}
-                                                            className="w-4 h-4 text-primary border-gray-300 focus:ring-primary"
-                                                        />
-                                                        <span className="text-sm text-dark">{c.label}</span>
-                                                    </label>
-                                                ))}
-                                            </div>
-                                            {errors.challenge && <p className="text-red-500 text-xs mt-1">{errors.challenge.message}</p>}
-                                        </details>
-
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                            <div>
-                                                <label htmlFor="contact-subject" className="block text-sm font-medium text-dark mb-2">{t('subject')}</label>
-                                                <select
-                                                    id="contact-subject"
-                                                    {...register('subject')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                >
-                                                    <option value="">{t('subject')}</option>
-                                                    {subjects.map((s) => (
-                                                        <option key={s.value} value={s.value}>{s.label}</option>
-                                                    ))}
-                                                </select>
-                                                {errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject.message}</p>}
-                                            </div>
-                                            <div>
-                                                <label htmlFor="contact-meetingPref" className="block text-sm font-medium text-dark mb-2">{t('meetingLabel')}</label>
-                                                <select
-                                                    id="contact-meetingPref"
-                                                    {...register('meetingPref')}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
-                                                >
-                                                    <option value="">{t('placeholders.select')}</option>
-                                                    {meetingPrefs.map((m) => (
-                                                        <option key={m.value} value={m.value}>{m.label}</option>
-                                                    ))}
-                                                </select>
-                                                {errors.meetingPref && <p className="text-red-500 text-xs mt-1">{errors.meetingPref.message}</p>}
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label htmlFor="contact-message" className="block text-sm font-medium text-dark mb-2">{t('message')}</label>
-                                            <textarea
-                                                id="contact-message"
-                                                {...register('message')}
-                                                rows={4}
-                                                className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white resize-none"
-                                                placeholder={t('message')}
-                                            />
-                                            {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
-                                        </div>
+                                    <div>
+                                        <label htmlFor="contact-subject" className="block text-sm font-medium text-dark mb-2">{t('subject')}</label>
+                                        <select
+                                            id="contact-subject"
+                                            {...register('subject')}
+                                            className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
+                                        >
+                                            <option value="">{t('subject')}</option>
+                                            {subjects.map((s) => (
+                                                <option key={s.value} value={s.value}>{s.label}</option>
+                                            ))}
+                                        </select>
+                                        {errors.subject && <p className="text-red-500 text-xs mt-1">{errors.subject.message}</p>}
+                                    </div>
+                                    <div>
+                                        <label htmlFor="contact-message" className="block text-sm font-medium text-dark mb-2">{t('message')}</label>
+                                        <textarea
+                                            id="contact-message"
+                                            {...register('message')}
+                                            rows={4}
+                                            maxLength={planSummary ? 2000 - planSummary.length - 2 : 2000}
+                                            className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white resize-none"
+                                            placeholder={t('message')}
+                                        />
+                                        {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
                                     </div>
 
                                     <button
@@ -472,7 +329,7 @@ export default function ContactPageClient() {
                                     </button>
 
                                     {status === 'success' && (
-                                        <div className="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-3 rounded-lg" role="alert">
+                                        <div className="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-3 rounded-lg" role="status" tabIndex={-1} ref={successRef}>
                                             <CheckCircle className="w-5 h-5" />
                                             <span className="text-sm font-medium">{t('success')}</span>
                                         </div>

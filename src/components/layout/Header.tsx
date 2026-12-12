@@ -14,23 +14,20 @@ import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 import InstallButton from '@/components/pwa/InstallButton';
 
 const navItems = [
-    { label: 'nav.home', href: '/' },
-    { label: 'nav.about', href: '/a-propos' },
     {
-        label: 'nav.departments',
-        href: '/departements/droit',
+        label: 'nav.expertise',
+        href: '/#expertises',
         children: [
-            { label: 'departments.departmentsList.droit.title', href: '/departements/droit' },
-            { label: 'departments.departmentsList.fiscalite.title', href: '/departements/fiscalite' },
-            { label: 'departments.departmentsList.rh.title', href: '/departements/rh' },
-            { label: 'departments.departmentsList.conseil.title', href: '/departements/conseil' },
-            { label: 'departments.departmentsList.digitalisation.title', href: '/departements/digitalisation' },
-            { label: 'departments.departmentsList.recrutement.title', href: '/departements/recrutement' },
+            { label: 'nav.needs.legal', href: '/departements/droit' },
+            { label: 'nav.needs.accounting', href: '/departements/fiscalite' },
+            { label: 'nav.needs.payroll', href: '/departements/rh' },
+            { label: 'nav.needs.strategy', href: '/departements/conseil' },
+            { label: 'nav.needs.digital', href: '/digitalisation' },
+            { label: 'nav.needs.recruitment', href: '/recrutement' },
         ],
     },
     { label: 'nav.offers', href: '/offres' },
-    { label: 'nav.digitalization', href: '/digitalisation' },
-    { label: 'nav.recruitment', href: '/recrutement' },
+    { label: 'nav.about', href: '/a-propos' },
     { label: 'nav.resources', href: '/ressources' },
     { label: 'nav.contact', href: '/contact' },
 ];

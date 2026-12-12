@@ -16,17 +16,26 @@
         "clientArea": "Espace Client",
         "requestDemo": "Diagnostic gratuit",
         "services": "Services",
-        "company": "Entreprise"
+        "company": "Entreprise",
+        "expertise": "Expertises",
+        "needs": {
+            "legal": "Structurer mon entreprise",
+            "accounting": "Gérer ma comptabilité et mes impôts",
+            "payroll": "Gérer la paie et les RH",
+            "strategy": "Développer mon entreprise",
+            "digital": "Déployer Odoo et digitaliser mes outils",
+            "recruitment": "Recruter"
+        }
     },
     "pwa": {
         "install": "Installer l'app",
         "installAria": "Installer SOJIF Consulting sur cet appareil"
     },
     "hero": {
-        "title": "Cabinet de Structuration & Performance des Entreprises",
+        "title": "Structurez votre entreprise et simplifiez sa gestion",
         "subtitle": "Droit • Finance • Développement",
-        "description": "Nous accompagnons les entreprises africaines dans leur structuration juridique, leur performance financière et leur transformation digitale.",
-        "cta1": "Demander un diagnostic",
+        "description": "À Dakar, SOJIF vous accompagne en droit des affaires, comptabilité, fiscalité, RH et digitalisation.",
+        "cta1": "Demander un diagnostic gratuit",
         "cta2": "Voir les expertises",
         "whatsappCta": "WhatsApp direct",
         "proof": {
@@ -54,7 +63,8 @@
             "departments": "Départements",
             "clients": "Clients Satisfaits",
             "support": "Support"
-        }
+        },
+        "whatsappMessage": "Bonjour SOJIF Consulting, je souhaite planifier un diagnostic gratuit."
     },
     "home": {
         "departmentsTitle": "Nos 6 Départements d'Excellence",
@@ -65,9 +75,9 @@
         "pricingSubtitle": "Accompagnement 360° : Juridique, Fiscal, Comptabilité & RH",
         "pricingTerms": "Formules annuelles et 6 mois | Condition : 50% d'acompte à la signature.",
         "evidence": {
-            "label": "Preuves de mission",
-            "title": "Un aperçu concret avant de vous engager",
-            "desc": "Chaque diagnostic produit une lecture exploitable par la direction : risques, obligations, priorités et suite proposée. Le discours reste clair, les livrables sont structurés.",
+            "label": "Notre méthode",
+            "title": "Ce que vous apporte le diagnostic",
+            "desc": "On commence par un échange sur votre situation. Puis nous identifions vos priorités et vous proposons les prochaines étapes.",
             "cta": "Recevoir un cadrage",
             "metrics": {
                 "0": {
@@ -83,21 +93,21 @@
                     "label": "plan priorisé"
                 }
             },
-            "deliverableLabel": "Aperçu de livrable",
-            "deliverableTitle": "Dossier diagnostic SOJIF",
-            "deliverableDesc": "Un support de décision synthétique pour cadrer les enjeux juridiques, fiscaux, RH et digitaux sans jargon inutile.",
+            "deliverableLabel": "Exemple illustratif",
+            "deliverableTitle": "Plan d’action",
+            "deliverableDesc": "Exemple pour une entreprise qui veut mettre à jour ses contrats, ses obligations déclaratives et ses outils de gestion.",
             "documents": {
                 "0": {
-                    "title": "Note de structuration",
-                    "meta": "OHADA / statuts / contrats"
+                    "title": "Vérifier les contrats",
+                    "meta": "Priorité haute · semaine 1"
                 },
                 "1": {
-                    "title": "Calendrier conformité",
-                    "meta": "Fiscalité / social / échéances"
+                    "title": "Planifier les déclarations",
+                    "meta": "Priorité haute · semaine 2"
                 },
                 "2": {
-                    "title": "Plan digital & Odoo",
-                    "meta": "Processus / formation / accès système"
+                    "title": "Choisir les outils de gestion",
+                    "meta": "Décision à préparer · semaine 3"
                 }
             },
             "checklistLabel": "Contrôles inclus",
@@ -174,7 +184,8 @@
             "duration": "Durée de l’abonnement",
             "annual": "12 mois",
             "semiannual": "6 mois",
-            "annualBenefits": "Site web professionnel, formation ERP et accès pendant un an inclus."
+            "annualBenefits": "Site web professionnel, formation ERP et accès pendant un an inclus.",
+            "details": "Voir toutes les prestations"
         },
         "packs": {
             "0": {
@@ -827,7 +838,7 @@
         "phoneLabel": "Téléphone",
         "emailLabel": "Email",
         "formTitle": "Demander un diagnostic gratuit",
-        "formHint": "Seuls vos coordonnées, un sujet et votre message sont nécessaires. Les informations entreprise restent facultatives.",
+        "formHint": "Indiquez votre adresse e-mail et décrivez votre besoin. Le téléphone est facultatif.",
         "firstName": "Prénom",
         "lastName": "Nom",
         "email": "Email",
@@ -837,7 +848,7 @@
         "message": "Message",
         "send": "Envoyer le message",
         "sending": "Envoi en cours...",
-        "success": "Message envoyé avec succès !",
+        "success": "Votre demande a bien été reçue. Nous vous répondrons par e-mail pour convenir de la suite.",
         "error": "Erreur lors de l'envoi. Veuillez réessayer.",
         "whatsappCta": "Discuter sur WhatsApp",
         "highlights": {
@@ -899,7 +910,9 @@
             "budgetRequired": "Budget requis",
             "selectSubject": "Sélectionnez un sujet",
             "min10": "Minimum 10 caractères"
-        }
+        },
+        "phoneOptional": "Téléphone (facultatif)",
+        "selectedPlan": "Formule sélectionnée : {plan}"
     },
     "client": {
         "loading": "Chargement...",

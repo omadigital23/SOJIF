@@ -4,7 +4,6 @@ import EvidenceSection from '@/components/home/EvidenceSection';
 import DepartmentsGrid from '@/components/home/DepartmentsGrid';
 import PricingSection from '@/components/home/PricingSection';
 import WhySection from '@/components/home/WhySection';
-import TestimonialsSection from '@/components/home/TestimonialsSection';
 import CTASection from '@/components/home/CTASection';
 import { buildCanonicalAlternates } from '@/lib/site-url';
 
@@ -28,7 +27,6 @@ export default function HomePage() {
             <DepartmentsGrid />
             <PricingSection />
             <WhySection />
-            <TestimonialsSection />
             <CTASection />
         </>
     );

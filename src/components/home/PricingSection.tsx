@@ -81,15 +81,28 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
                                     </p>
                                 )}
 
-                                <ul className="mb-7 flex-1 space-y-3">
-                                    {Array.from({ length: pack.featuresCount }, (_, index) => (
+                                <ul className="mb-4 space-y-3">
+                                    {pack.summaryFeatures.map(index => (
                                         <li key={index} className={`flex gap-2 text-sm leading-relaxed ${pack.highlighted ? 'text-slate-200' : 'text-slate-700'}`}>
                                             <Check aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${pack.highlighted ? 'text-blue-300' : 'text-primary'}`} />
                                             {t(`packs.${key}.features.${index}`)}
                                         </li>
                                     ))}
                                 </ul>
-                                <Link href="/contact" className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors ${pack.highlighted
+                                <details className="mb-6 flex-1 border-t border-current/15 pt-3 text-sm">
+                                    <summary className="cursor-pointer font-semibold">{t('billing.details')}</summary>
+                                <ul className="mt-3 space-y-3">
+                                    {Array.from({ length: pack.featuresCount }, (_, index) => index)
+                                        .filter(index => !pack.summaryFeatures.some(feature => feature === index))
+                                        .map(index => (
+                                        <li key={index} className={`flex gap-2 text-sm leading-relaxed ${pack.highlighted ? 'text-slate-200' : 'text-slate-700'}`}>
+                                            <Check aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${pack.highlighted ? 'text-blue-300' : 'text-primary'}`} />
+                                            {t(`packs.${key}.features.${index}`)}
+                                        </li>
+                                    ))}
+                                </ul>
+                                </details>
+                                <Link href={{ pathname: "/contact", query: { plan: key } }} className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors ${pack.highlighted
                                     ? 'bg-white text-dark hover:bg-blue-50'
                                     : 'bg-primary text-white hover:bg-primary-dark'}`}>
                                     {t(`packs.${key}.cta`)}

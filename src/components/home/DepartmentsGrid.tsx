@@ -30,7 +30,7 @@ export default function DepartmentsGrid() {
     const tCommon = useTranslations('common');
 
     return (
-        <section className="section-padding bg-light-gray relative">
+        <section id="expertises" className="scroll-mt-24 section-padding bg-light-gray relative">
             <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-[0.03]" />
 
             <div className="container-custom relative z-10">

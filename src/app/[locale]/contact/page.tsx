@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { buildCanonicalAlternates } from '@/lib/site-url';
+import { pricingPacks } from '@/data/pricing';
 import ContactPageClient from './ContactPageClient';
 
 type Props = {
+    searchParams: Promise<{ plan?: string | string[] }>;
     params: Promise<{ locale: 'fr' | 'en' }>;
 };
 
@@ -26,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export default function ContactPage() {
-    return <ContactPageClient />;
+export default async function ContactPage({ searchParams }: Props) {
+    const { plan } = await searchParams;
+    const selection = pricingPacks.flatMap(pack => Object.values(pack.plans)).find(option => option.key === plan);
+    return <ContactPageClient planKey={selection?.key} />;
 }

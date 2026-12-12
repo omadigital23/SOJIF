@@ -23,7 +23,7 @@ export default function HeroSection() {
 
     const [currentSlide, setCurrentSlide] = useState(0);
     const whatsappUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-        'Bonjour SOJIF Consulting, je souhaite planifier un diagnostic gratuit.'
+        t('whatsappMessage')
     )}`;
 
     useEffect(() => {
@@ -99,16 +99,14 @@ export default function HeroSection() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group relative inline-flex items-center justify-center gap-2 overflow-visible rounded-full bg-[#25D366] px-8 py-4 text-base font-bold text-white shadow-[0_16px_32px_rgba(7,94,84,0.28)] ring-1 ring-white/45 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1FC45C] hover:shadow-[0_20px_40px_rgba(7,94,84,0.34)] active:scale-[0.98]"
+                            className="group relative inline-flex items-center justify-center gap-2 overflow-visible rounded-full border border-white/25 bg-white/5 px-6 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98]"
                         >
-                            <span aria-hidden="true" className="pointer-events-none absolute inset-[-5px] rounded-full bg-[#25D366]/20 blur-md" />
-                            <span aria-hidden="true" className="pointer-events-none absolute inset-[-3px] rounded-full border border-[#25D366]/45 shadow-[0_0_22px_rgba(37,211,102,0.46)]" />
-                            <WhatsAppIcon className="relative h-5 w-5 drop-shadow-sm" />
+                            <WhatsAppIcon className="relative h-5 w-5 text-emerald-300" />
                             {t('whatsappCta')}
                         </a>
                         <Link
-                            href="/departements/droit"
-                            className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-base transition-all duration-300 hover:bg-white/10 hover:border-white/40 hover:-translate-y-0.5 active:scale-[0.98]"
+                            href="#expertises"
+                            className="inline-flex items-center justify-center px-4 py-4 text-white/85 font-medium text-sm underline underline-offset-4 hover:text-white"
                         >
                             {t('cta2')}
                         </Link>

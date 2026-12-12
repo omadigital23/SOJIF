@@ -1,47 +1,24 @@
-import type { PricingPack } from '@/lib/types';
+export const billingPeriods = ['annual', 'semiannual'] as const;
 
-// Le contenu réel (nom, description, features, cta) est dans les fichiers i18n
-// (fr.json / en.json) sous home.packs.<index>.*
-// featuresCount sert à itérer dans PricingSection.tsx et OffersPage.tsx
+export type BillingPeriod = (typeof billingPeriods)[number];
 
-export const pricingPacks: PricingPack[] = [
+export const pricingPacks = [
     {
-        translationKey: '0',
+        plans: { annual: { key: '0', amount: 1_200_000 }, semiannual: { key: '3', amount: 600_000 } },
         featuresCount: 7,
         highlighted: false,
-        visualIndex: 0,
     },
     {
-        translationKey: '1',
+        plans: { annual: { key: '1', amount: 1_700_000 }, semiannual: { key: '4', amount: 850_000 } },
         featuresCount: 7,
         highlighted: true,
-        visualIndex: 1,
     },
     {
-        translationKey: '2',
+        plans: { annual: { key: '2', amount: 3_000_000 }, semiannual: { key: '5', amount: 1_500_000 } },
         featuresCount: 8,
         highlighted: false,
-        visualIndex: 2,
     },
-    {
-        translationKey: '3',
-        featuresCount: 7,
-        highlighted: false,
-        visualIndex: 0,
-    },
-    {
-        translationKey: '4',
-        featuresCount: 7,
-        highlighted: false,
-        visualIndex: 1,
-    },
-    {
-        translationKey: '5',
-        featuresCount: 8,
-        highlighted: false,
-        visualIndex: 2,
-    },
-];
+] as const;
 
 export const comparisonFeatures = [
     { essentiel: 'string', croissance: 'string', prestige: 'string' },

@@ -169,8 +169,13 @@
         "ctaDesc": "Get a free diagnostic of your business from our experts. An advisor will respond to frame the need and suggest the right next step.",
         "ctaButton": "Request my free diagnostic",
         "ctaCall": "Call",
-        "perYear": "/year",
-        "perSixMonths": "/ 6 months",
+        "billing": {
+            "amount": "{amount} FCFA",
+            "duration": "Subscription term",
+            "annual": "12 months",
+            "semiannual": "6 months",
+            "annualBenefits": "Professional website, ERP training and one year of access included."
+        },
         "packs": {
             "0": {
                 "name": "Essential Pack",
@@ -180,14 +185,11 @@
                     "1": "Monthly VAT declaration and annual balance sheet",
                     "2": "1 simple statutory modification per year or 1 annual general meeting",
                     "3": "Email tax advice and regulatory watch",
-                    "4": "Drafting of standard employment contracts (up to 5 employees)",
+                    "4": "Standard employment contracts and payroll for up to 5 employees",
                     "5": "Advice on IPRES/CSS declarations",
                     "6": "Priority phone support (3 calls/month)"
                 },
-                "cta": "Choose Essential",
-                "price": "1,500,000",
-                "currency": "FCFA",
-                "period": "/year"
+                "cta": "Choose Essential"
             },
             "1": {
                 "name": "Growth Pack",
@@ -201,10 +203,7 @@
                     "5": "Disciplinary file management and labor law advice",
                     "6": "Quarterly strategy meeting (in-person or video)"
                 },
-                "cta": "Choose Growth",
-                "price": "2,500,000",
-                "currency": "FCFA",
-                "period": "/year"
+                "cta": "Choose Growth"
             },
             "2": {
                 "name": "Prestige Pack",
@@ -217,25 +216,19 @@
                     "4": "Tax optimization and audit assistance (Defense and Appeals)",
                     "5": "Unlimited payroll management and 2 executive recruitments/year",
                     "6": "Social mediation and full social audit",
-                    "7": "Dedicated consultant available 24/7"
+                    "7": "Dedicated consultant and 24/7 emergency support under the contract terms"
                 },
-                "cta": "Choose Prestige",
-                "price": "4,000,000",
-                "currency": "FCFA",
-                "period": "/year"
+                "cta": "Choose Prestige"
             },
             "3": {
                 "name": "Essential Pack - 6 months",
                 "description": "Six-month plan for startups, VSEs and freelancers who want to secure compliance over 6 months.",
-                "price": "350,000",
-                "currency": "FCFA",
-                "period": "/ 6 months",
                 "features": {
                     "0": "Full accounting (Turnover < 50 million FCFA)",
                     "1": "Monthly VAT declaration and annual balance sheet",
                     "2": "1 simple statutory modification per year or 1 annual general meeting",
                     "3": "Email tax advice and regulatory watch",
-                    "4": "Drafting of standard employment contracts (up to 5 employees)",
+                    "4": "Standard employment contracts and payroll for up to 5 employees",
                     "5": "Advice on IPRES/CSS declarations",
                     "6": "Priority phone support (3 calls/month)"
                 },
@@ -244,9 +237,6 @@
             "4": {
                 "name": "Growth Pack - 6 months",
                 "description": "Six-month plan for growing SMEs that want structured support over 6 months.",
-                "price": "500,000",
-                "currency": "FCFA",
-                "period": "/ 6 months",
                 "features": {
                     "0": "Full accounting and BRS (Turnover < 150 million FCFA)",
                     "1": "Monthly tax and social declarations",
@@ -261,9 +251,6 @@
             "5": {
                 "name": "Prestige Pack - 6 months",
                 "description": "Six-month plan for high-volume companies seeking reinforced support over 6 months.",
-                "price": "700,000",
-                "currency": "FCFA",
-                "period": "/ 6 months",
                 "features": {
                     "0": "Total accounting management without turnover limit",
                     "1": "Complete tax returns (BIC) and monthly reporting",
@@ -272,7 +259,7 @@
                     "4": "Tax optimization and audit assistance (Defense and Appeals)",
                     "5": "Unlimited payroll management and 2 executive recruitments/year",
                     "6": "Social mediation and full social audit",
-                    "7": "Dedicated consultant available 24/7"
+                    "7": "Dedicated consultant and 24/7 emergency support under the contract terms"
                 },
                 "cta": "Choose Prestige 6 months"
             }
@@ -591,7 +578,7 @@
             },
             "3": {
                 "feature": "Human Resources",
-                "essentiel": "Standard contracts (5 emp.)",
+                "essentiel": "Payroll for up to 5 employees",
                 "croissance": "Payroll (15 emp.)",
                 "prestige": "Unlimited payroll + Recruitment"
             },
@@ -599,7 +586,7 @@
                 "feature": "Assistance",
                 "essentiel": "Phone (3 calls/month)",
                 "croissance": "Quarterly meeting",
-                "prestige": "Dedicated consultant 24/7"
+                "prestige": "24/7 emergency support under the contract terms"
             },
             "5": {
                 "feature": "Intellectual Property"

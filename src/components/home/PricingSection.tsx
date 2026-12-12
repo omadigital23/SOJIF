@@ -1,120 +1,101 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { useParams } from 'next/navigation';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Check, Star } from 'lucide-react';
-import { pricingPacks } from '@/data/pricing';
+import { useId, useState } from 'react';
+import { useFormatter, useTranslations } from 'next-intl';
+import { ArrowRight, Check, Gift } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
+import { billingPeriods, pricingPacks, type BillingPeriod } from '@/data/pricing';
 
-export default function PricingSection() {
+export default function PricingSection({ showHeading = true }: { showHeading?: boolean }) {
     const t = useTranslations('home');
     const tCommon = useTranslations('common');
-    const { locale } = useParams();
+    const format = useFormatter();
+    const groupName = useId();
+    const [period, setPeriod] = useState<BillingPeriod>('annual');
 
     return (
-        <section className="section-padding bg-white relative overflow-hidden">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/3 rounded-full blur-[100px] pointer-events-none" />
+        <section className="bg-slate-50 py-14 lg:py-20" aria-label={t('pricingLabel')}>
+            <div className="container-custom">
+                {showHeading && (
+                    <div className="mx-auto mb-8 max-w-2xl text-center">
+                        <h2 className="text-3xl font-bold text-dark sm:text-5xl">{t('pricingTitle')}</h2>
+                        <p className="mt-4 text-lg text-neutral-gray">{t('pricingSubtitle')}</p>
+                    </div>
+                )}
 
-            <div className="container-custom relative z-10">
-                {/* Heading */}
-                <div className="text-center max-w-3xl mx-auto mb-20">
-                    <motion.div
-                        initial={false}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="inline-block mb-4 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary-700 text-sm font-semibold tracking-wide uppercase"
-                    >
-                        {t('pricingLabel')}
-                    </motion.div>
-                    <motion.h2
-                        initial={false}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-3xl sm:text-4xl lg:text-5xl font-bold text-dark mb-6"
-                    >
-                        {t('pricingTitle')}
-                    </motion.h2>
-                    <motion.p
-                        initial={false}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="text-neutral-gray text-lg sm:text-xl mb-8 max-w-2xl mx-auto"
-                    >
-                        {t('pricingSubtitle')}
-                    </motion.p>
-                </div>
+                <fieldset className="mx-auto mb-10 w-full max-w-xs">
+                    <legend className="sr-only">{t('billing.duration')}</legend>
+                    <div className="grid grid-cols-2 gap-1 rounded-full border border-slate-200 bg-slate-100 p-1">
+                        {billingPeriods.map(option => (
+                            <label key={option} className="cursor-pointer">
+                                <input
+                                    type="radio"
+                                    name={groupName}
+                                    value={option}
+                                    checked={period === option}
+                                    onChange={() => setPeriod(option)}
+                                    className="peer sr-only"
+                                />
+                                <span className="flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-slate-600 transition-colors peer-checked:bg-dark peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
+                                    {t(`billing.${option}`)}
+                                </span>
+                            </label>
+                        ))}
+                    </div>
+                </fieldset>
 
-                {/* Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-start">
-                    {pricingPacks.map((pack, i) => {
+                <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
+                    {pricingPacks.map(pack => {
+                        const { key, amount } = pack.plans[period];
+
                         return (
-                            <motion.div
-                                key={pack.translationKey}
-                                initial={false}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.15 }}
-                                className={`relative rounded-2xl p-8 flex flex-col h-full transition-all duration-300 ${pack.highlighted
-                                    ? 'bg-dark text-white shadow-2xl shadow-primary/20 z-10 ring-4 ring-primary/20'
-                                    : 'bg-white border border-gray-100 hover:shadow-xl hover:-translate-y-1'
-                                    }`}
+                            <article
+                                key={pack.plans.annual.key}
+                                className={`relative flex flex-col rounded-3xl border p-5 sm:p-7 ${pack.highlighted
+                                    ? 'border-slate-800 bg-dark text-white shadow-xl shadow-slate-900/15'
+                                    : 'border-slate-200 bg-white text-dark shadow-sm'}`}
                             >
-                            {pack.highlighted && (
-                                <div className="absolute -top-5 left-1/2 -translate-x-1/2 px-5 py-2 bg-gradient-to-r from-primary to-primary-light rounded-full text-white text-sm font-bold shadow-lg shadow-primary/30 flex items-center gap-2 whitespace-nowrap">
-                                    <Star className="w-4 h-4 fill-current" />
-                                    {tCommon('recommended')}
-                                </div>
-                            )}
-
-                            <div className="mb-8">
-                                <h3 className={`text-xl font-bold mb-3 ${pack.highlighted ? 'text-white' : 'text-dark'}`}>
-                                    {t(`packs.${pack.translationKey}.name`)}
-                                </h3>
-                                <p className={`text-sm leading-relaxed ${pack.highlighted ? 'text-gray-300' : 'text-neutral-gray'}`}>
-                                    {t(`packs.${pack.translationKey}.description`)}
+                                {pack.highlighted && (
+                                    <span className="absolute -top-3 left-5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
+                                        {tCommon('recommended')}
+                                    </span>
+                                )}
+                                <h3 className="text-xl font-bold">{t(`packs.${pack.plans.annual.key}.name`)}</h3>
+                                <p className={`mt-3 text-sm leading-relaxed ${pack.highlighted ? 'text-slate-300' : 'text-slate-600'}`}>
+                                    {t(`packs.${key}.description`)}
                                 </p>
-                            </div>
 
-                            <div className="mb-8 pb-8 border-b border-gray-100/10">
-                                <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
-                                    <span className={`text-4xl lg:text-[2.8rem] font-black leading-none ${pack.highlighted ? 'text-white' : 'text-dark'}`}>
-                                        {t(`packs.${pack.translationKey}.price`)}
-                                    </span>
-                                    <span className={`pb-1 text-sm font-bold uppercase tracking-wide ${pack.highlighted ? 'text-gray-300' : 'text-neutral-gray'}`}>
-                                        {t(`packs.${pack.translationKey}.currency`)}
-                                    </span>
-                                    <span className={`text-sm font-medium ${pack.highlighted ? 'text-gray-400' : 'text-neutral-gray'}`}>
-                                        {t(`packs.${pack.translationKey}.period`)}
-                                    </span>
+                                <div className="my-6" aria-live="polite" aria-atomic="true">
+                                    <p className="text-3xl font-black tracking-tight tabular-nums xl:text-4xl">
+                                        {t('billing.amount', { amount: format.number(amount) })}
+                                    </p>
+                                    <p className={`mt-1 text-sm ${pack.highlighted ? 'text-slate-300' : 'text-slate-600'}`}>
+                                        {t(`billing.${period}`)}
+                                    </p>
                                 </div>
-                            </div>
 
-                            <ul className="space-y-4 mb-10 flex-1">
-                                {Array.from({ length: pack.featuresCount }).map((_, featureIndex) => (
-                                    <li key={featureIndex} className="flex items-start gap-3">
-                                        <div className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${pack.highlighted ? 'bg-primary text-white' : 'bg-primary/10 text-primary'}`}>
-                                            <Check className="w-3 h-3" />
-                                        </div>
-                                        <span className={`text-sm font-medium ${pack.highlighted ? 'text-gray-300' : 'text-dark/80'}`}>
-                                            {t(`packs.${pack.translationKey}.features.${featureIndex}`)}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
+                                {period === 'annual' && (
+                                    <p className={`mb-6 flex items-start gap-2 rounded-xl p-3 text-sm font-medium ${pack.highlighted ? 'bg-white/10 text-white' : 'bg-blue-50 text-primary'}`}>
+                                        <Gift aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                                        {t('billing.annualBenefits')}
+                                    </p>
+                                )}
 
-                            <Link
-                                href={`/${locale}/contact`}
-                                className={`w-full py-4 rounded-xl font-bold text-center transition-all duration-300 ${pack.highlighted
-                                    ? 'bg-primary text-white hover:bg-primary-light shadow-lg shadow-primary/25'
-                                    : 'bg-dark text-white hover:bg-dark/90 hover:shadow-lg'
-                                    }`}
-                            >
-                                {t(`packs.${pack.translationKey}.cta`)}
-                            </Link>
-                            </motion.div>
+                                <ul className="mb-7 flex-1 space-y-3">
+                                    {Array.from({ length: pack.featuresCount }, (_, index) => (
+                                        <li key={index} className={`flex gap-2 text-sm leading-relaxed ${pack.highlighted ? 'text-slate-200' : 'text-slate-700'}`}>
+                                            <Check aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${pack.highlighted ? 'text-blue-300' : 'text-primary'}`} />
+                                            {t(`packs.${key}.features.${index}`)}
+                                        </li>
+                                    ))}
+                                </ul>
+                                <Link href="/contact" className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors ${pack.highlighted
+                                    ? 'bg-white text-dark hover:bg-blue-50'
+                                    : 'bg-primary text-white hover:bg-primary-dark'}`}>
+                                    {t(`packs.${key}.cta`)}
+                                    <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                                </Link>
+                            </article>
                         );
                     })}
                 </div>

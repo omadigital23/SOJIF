@@ -26,7 +26,7 @@ export default function EvidenceSection() {
     const t = useTranslations('home');
 
     return (
-        <section className="relative overflow-hidden border-b border-slate-200 bg-white py-16 lg:py-20">
+        <section className="relative overflow-hidden border-b border-slate-200 bg-white py-14 lg:py-20">
             <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.035]" />
 
             <div className="container-custom relative z-10">
@@ -125,14 +125,14 @@ export default function EvidenceSection() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col justify-between gap-4">
+                            <div className="flex flex-col justify-center">
                                 <div className="rounded-xl border border-white/10 bg-white/[0.06] p-5">
                                     <div className="mb-5 flex items-center gap-3">
                                         <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10">
                                             <FolderCheck className="h-5 w-5 text-secondary" aria-hidden="true" />
                                         </div>
                                         <div>
-                                            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/45">
+                                            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/75">
                                                 {t('evidence.checklistLabel')}
                                             </p>
                                             <p className="mt-1 text-lg font-black text-white">
@@ -153,14 +153,6 @@ export default function EvidenceSection() {
                                     </div>
                                 </div>
 
-                                <div className="rounded-xl border border-amber-300/20 bg-amber-300/10 p-5">
-                                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-200">
-                                        {t('evidence.noteLabel')}
-                                    </p>
-                                    <p className="mt-2 text-sm font-medium leading-relaxed text-white/82">
-                                        {t('evidence.note')}
-                                    </p>
-                                </div>
                             </div>
                         </div>
                     </motion.figure>

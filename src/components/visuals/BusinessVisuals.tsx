@@ -2,7 +2,8 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useLocale } from 'next-intl';
+import { useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ElementType } from 'react';
 import {
     BarChart3,
@@ -94,14 +95,6 @@ const digitalIcons = [Globe2, ShoppingCart, LayoutDashboard, Smartphone, Setting
 
 const visualCopy = {
     fr: {
-        diagnostic: 'Diagnostic 360',
-        pilotage: 'SOJIF Pilotage',
-        plan: 'Plan priorisé',
-        workflows: ['Conformité', 'Trésorerie', 'Équipe', 'Digital'],
-        brief: 'Brief actif',
-        fileTitle: 'Dossier SOJIF',
-        stages: ['Analyse', 'Risques', 'Actions'],
-        valid: 'Valide',
         digitalStack: 'Stack digitale',
         talentPipeline: 'Talent pipeline',
         hiringPipeline: 'Hiring pipeline',
@@ -120,14 +113,6 @@ const visualCopy = {
         brandSystem: 'Performance structurée',
     },
     en: {
-        diagnostic: '360 diagnostic',
-        pilotage: 'SOJIF cockpit',
-        plan: 'Prioritized plan',
-        workflows: ['Compliance', 'Cash flow', 'Team', 'Digital'],
-        brief: 'Active brief',
-        fileTitle: 'SOJIF file',
-        stages: ['Analysis', 'Risks', 'Actions'],
-        valid: 'Ready',
         digitalStack: 'Digital stack',
         talentPipeline: 'Talent pipeline',
         hiringPipeline: 'Hiring pipeline',
@@ -152,149 +137,50 @@ function useVisualCopy() {
     return locale === 'en' ? visualCopy.en : visualCopy.fr;
 }
 
-export function HeroMotionVisual({
-    quote,
-    labels,
-}: {
-    quote: string;
-    labels: string[];
-}) {
-    const copy = useVisualCopy();
-    const referenceRows = [
-        { label: 'OHADA', detail: labels[0], icon: Scale, tone: 'text-amber-300', bar: '92%' },
-        { label: 'SYSCOHADA', detail: labels[1], icon: Calculator, tone: 'text-sky-300', bar: '78%' },
-        { label: 'IPRES / CSS', detail: labels[2], icon: Users, tone: 'text-emerald-300', bar: '64%' },
-    ];
-    const documentRows = [
-        { label: copy.workflows[0], value: '01', color: 'bg-amber-400' },
-        { label: copy.workflows[1], value: '02', color: 'bg-sky-400' },
-        { label: copy.workflows[2], value: '03', color: 'bg-emerald-400' },
-    ];
+const diagnosticTopics = [
+    { key: 'legal', icon: Scale, tone: 'text-amber-300' },
+    { key: 'audit', icon: Calculator, tone: 'text-sky-300' },
+    { key: 'hr', icon: Users, tone: 'text-emerald-300' },
+] as const;
+
+export function HeroMotionVisual() {
+    const t = useTranslations('hero');
+    const [selected, setSelected] = useState<(typeof diagnosticTopics)[number]['key']>(diagnosticTopics[0].key);
 
     return (
-        <figure className="relative hidden min-h-[560px] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-2xl shadow-slate-950/20 lg:block">
-            <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.3)_1px,transparent_1px)] [background-size:36px_36px]" />
-            <div className="relative z-10 flex h-full flex-col justify-between gap-6">
-                <div className="flex items-center justify-between">
-                    <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/45">{copy.diagnostic}</p>
-                        <p className="mt-2 text-2xl font-black text-white">{copy.pilotage}</p>
-                    </div>
-                    <div className="rounded-full border border-emerald-300/30 bg-emerald-400/10 px-4 py-2 text-sm font-bold text-emerald-200">
-                        24h
-                    </div>
+        <section aria-label={t('preview.title')} className="rounded-3xl border border-white/15 bg-white/5 p-6 text-white shadow-2xl shadow-slate-950/20 xl:p-8">
+            <div className="mb-6 flex items-center gap-4">
+                <Image src="/images/sojif-mark.png" alt="" width={48} height={48} className="rounded-xl" />
+                <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-200">{t('preview.label')}</p>
+                    <h2 className="mt-1 text-2xl font-bold">{t('preview.title')}</h2>
                 </div>
-
-                <div className="grid grid-cols-[1.05fr_0.95fr] gap-5">
-                    <div className="rounded-xl bg-white p-5 text-slate-950 shadow-2xl shadow-slate-950/20">
-                        <div className="mb-5 flex items-start justify-between gap-4">
-                            <div>
-                                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{copy.brief}</p>
-                                <p className="mt-2 text-2xl font-black">{copy.fileTitle}</p>
-                            </div>
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50">
-                                <Image
-                                    src="/images/sojif-mark.png"
-                                    alt=""
-                                    width={32}
-                                    height={32}
-                                    className="h-8 w-8 object-contain"
-                                    priority
-                                />
-                            </div>
-                        </div>
-
-                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                            <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{copy.plan}</p>
-                            <p className="mt-2 text-base leading-relaxed text-slate-700">&quot;{quote}&quot;</p>
-                        </div>
-
-                        <div className="mt-5 space-y-3">
-                            {documentRows.map((item, index) => (
-                                <div key={item.label} className="grid grid-cols-[2.25rem_1fr] items-center gap-3">
-                                    <div className={`flex h-9 w-9 items-center justify-center rounded-lg text-xs font-black text-white ${item.color}`}>
-                                        {item.value}
-                                    </div>
-                                    <div>
-                                        <div className="mb-2 flex items-center justify-between gap-4">
-                                            <p className="text-sm font-black text-slate-900">{item.label}</p>
-                                            <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-                                        </div>
-                                        <div className="h-2 rounded-full bg-slate-200">
-                                            <motion.div
-                                                initial={{ width: 0 }}
-                                                animate={{ width: `${66 + index * 10}%` }}
-                                                transition={{ duration: 0.8, delay: 0.2 + index * 0.12 }}
-                                                className="h-full rounded-full bg-primary"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col justify-between gap-4">
-                        <div className="rounded-xl border border-white/10 bg-slate-950/55 p-5">
-                            <div className="mb-5 flex items-center gap-2 text-sm font-bold text-white">
-                                <Workflow className="h-4 w-4 text-primary-400" aria-hidden="true" />
-                                {copy.plan}
-                            </div>
-
-                            <div className="space-y-4">
-                                {referenceRows.map((track, index) => {
-                                    const Icon = track.icon;
-
-                                    return (
-                                        <motion.div
-                                            key={track.label}
-                                            initial={false}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.15 + index * 0.1 }}
-                                        >
-                                            <div className="mb-2 flex items-center gap-3">
-                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">
-                                                    <Icon className={`h-4 w-4 ${track.tone}`} aria-hidden="true" />
-                                                </div>
-                                                <div className="min-w-0">
-                                                    <p className="text-sm font-black text-white">{track.label}</p>
-                                                    <p className="truncate text-xs font-medium text-white/45">{track.detail}</p>
-                                                </div>
-                                            </div>
-                                            <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                                                <motion.div
-                                                    initial={{ width: 0 }}
-                                                    animate={{ width: track.bar }}
-                                                    transition={{ duration: 0.85, delay: 0.35 + index * 0.1 }}
-                                                    className="h-full rounded-full bg-secondary"
-                                                />
-                                            </div>
-                                        </motion.div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-3">
-                            {copy.stages.map((item, index) => (
-                                <motion.div
-                                    key={item}
-                                    animate={{ y: [0, -4, 0] }}
-                                    transition={{ duration: 3.2, repeat: Infinity, delay: index * 0.35 }}
-                                    className="rounded-xl border border-white/10 bg-white/[0.06] p-4"
-                                >
-                                    <p className="text-xs uppercase tracking-[0.16em] text-white/45">{item}</p>
-                                    <div className="mt-3 flex items-center gap-2">
-                                        <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-                                        <span className="text-sm font-bold text-white">{copy.valid}</span>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+                {diagnosticTopics.map(({ key, icon: Icon, tone }) => (
+                    <button
+                        key={key}
+                        type="button"
+                        aria-pressed={selected === key}
+                        onClick={() => setSelected(key)}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-3 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-blue-300 aria-pressed:bg-blue-500/25"
+                    >
+                        <Icon className={`size-4 ${tone}`} aria-hidden="true" />
+                        {t(`preview.${key}.label`)}
+                    </button>
+                ))}
+            </div>
+            <div aria-live="polite" aria-atomic="true" className="mt-5 rounded-2xl bg-white p-6 text-dark">
+                <div key={selected} className="sojif-reveal">
+                    <h3 className="text-xl font-bold">{t(`preview.${selected}.question`)}</h3>
+                    <p className="mt-3 leading-relaxed text-slate-600">{t(`preview.${selected}.action`)}</p>
+                    <p className="mt-5 flex items-center gap-2 border-t border-slate-200 pt-4 text-sm font-semibold text-primary">
+                        <FileCheck2 className="size-5 shrink-0" aria-hidden="true" />
+                        {t(`preview.${selected}.result`)}
+                    </p>
                 </div>
-                            </div>
-        </figure>
+            </div>
+        </section>
     );
 }
 

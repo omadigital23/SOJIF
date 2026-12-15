@@ -2,19 +2,12 @@
 
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { COMPANY } from '@/lib/constants';
 
 export default function Footer() {
     const t = useTranslations();
     const currentYear = new Date().getFullYear();
-
-    const socialLinks = [
-        { icon: Facebook, href: '#', label: 'Facebook' },
-        { icon: Twitter, href: '#', label: 'Twitter' },
-        { icon: Linkedin, href: '#', label: 'LinkedIn' },
-        { icon: Instagram, href: '#', label: 'Instagram' },
-    ];
 
     const footerLinks = [
         {
@@ -49,28 +42,11 @@ export default function Footer() {
                     <div className="space-y-6">
                         <div className="space-y-2">
                             <h2 className="text-2xl font-bold tracking-tight">{COMPANY.name}</h2>
-                            <p className="text-sm text-gray-400 uppercase tracking-widest">{COMPANY.signature}</p>
+                            <p className="text-sm text-gray-400 uppercase tracking-widest">{t('hero.subtitle')}</p>
                         </div>
                         <p className="text-gray-400 text-sm leading-relaxed max-w-xs text-balance">
                             {t('footer.description')}
                         </p>
-                        <div className="flex items-center gap-4">
-                            {socialLinks.map((social) => {
-                                const Icon = social.icon;
-                                return (
-                                    <a
-                                        key={social.label}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1"
-                                        aria-label={social.label}
-                                    >
-                                        <Icon className="w-5 h-5" />
-                                    </a>
-                                );
-                            })}
-                        </div>
                     </div>
 
                     {/* Links Columns */}

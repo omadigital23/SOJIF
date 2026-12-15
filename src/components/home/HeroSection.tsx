@@ -1,6 +1,5 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
@@ -12,29 +11,12 @@ import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 export default function HeroSection() {
     const t = useTranslations('hero');
 
-    const sliderTexts = [
-        'slider.0',
-        'slider.1',
-        'slider.2',
-        'slider.3',
-        'slider.4',
-        'slider.5',
-    ];
-
-    const [currentSlide, setCurrentSlide] = useState(0);
     const whatsappUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
         t('whatsappMessage')
     )}`;
 
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % sliderTexts.length);
-        }, 6000);
-        return () => clearInterval(timer);
-    }, [sliderTexts.length]);
-
     return (
-        <section className="relative flex items-start overflow-hidden bg-dark pb-16 pt-28 md:pb-20 lg:items-center lg:pb-14 lg:pt-28">
+        <section className="relative flex items-start overflow-hidden bg-dark pb-16 pt-28 md:pb-20 lg:items-center lg:pb-14 lg:pt-32 xl:pt-40">
             <div className="absolute inset-0 bg-[linear-gradient(135deg,#0F172A_0%,#111827_48%,#1E3A8A_100%)]" />
 
             {/* Grid pattern overlay */}
@@ -55,7 +37,7 @@ export default function HeroSection() {
                         initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-primary-400 text-sm font-medium mb-8 shadow-glow"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-primary-400 text-sm font-medium mb-6"
                     >
                         <Shield className="w-4 h-4" />
                         <span>{t('subtitle')}</span>
@@ -66,7 +48,7 @@ export default function HeroSection() {
                         initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.06] mb-6"
+                        className="text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.06] mb-6"
                     >
                         {t('title')}
                     </motion.h1>
@@ -76,7 +58,7 @@ export default function HeroSection() {
                         initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-xl mb-10"
+                        className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-xl mb-7"
                     >
                         {t('description')}
                     </motion.p>
@@ -121,10 +103,7 @@ export default function HeroSection() {
                     transition={{ duration: 1, delay: 0.2 }}
                     className="hidden lg:block"
                 >
-                    <HeroMotionVisual
-                        quote={t(sliderTexts[currentSlide])}
-                        labels={[t('labels.legal'), t('labels.audit'), t('labels.hr')]}
-                    />
+                    <HeroMotionVisual />
                 </motion.div>
             </div>
         </section>

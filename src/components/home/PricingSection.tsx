@@ -11,7 +11,7 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
     const tCommon = useTranslations('common');
     const format = useFormatter();
     const groupName = useId();
-    const [period, setPeriod] = useState<BillingPeriod>('annual');
+    const [period, setPeriod] = useState<BillingPeriod>(billingPeriods[0]);
 
     return (
         <section className="bg-slate-50 py-14 lg:py-20" aria-label={t('pricingLabel')}>
@@ -25,7 +25,16 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
 
                 <fieldset className="mx-auto mb-10 w-full max-w-xs">
                     <legend className="sr-only">{t('billing.duration')}</legend>
-                    <div className="grid grid-cols-2 gap-1 rounded-full border border-slate-200 bg-slate-100 p-1">
+                    <div className="relative isolate grid auto-cols-fr grid-flow-col rounded-full border border-slate-200 bg-slate-100 p-1">
+                        <span aria-hidden="true" className="absolute inset-1 -z-10">
+                            <span
+                                className="block h-full rounded-full bg-dark shadow-sm motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out"
+                                style={{
+                                    width: `${100 / billingPeriods.length}%`,
+                                    transform: `translateX(${billingPeriods.indexOf(period) * 100}%)`,
+                                }}
+                            />
+                        </span>
                         {billingPeriods.map(option => (
                             <label key={option} className="cursor-pointer">
                                 <input
@@ -36,7 +45,7 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
                                     onChange={() => setPeriod(option)}
                                     className="peer sr-only"
                                 />
-                                <span className="flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-slate-600 transition-colors peer-checked:bg-dark peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
+                                <span className="flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-slate-600 transition-colors peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
                                     {t(`billing.${option}`)}
                                 </span>
                             </label>
@@ -44,14 +53,14 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
                     </div>
                 </fieldset>
 
-                <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
+                <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
                     {pricingPacks.map(pack => {
                         const { key, amount } = pack.plans[period];
 
                         return (
                             <article
                                 key={pack.plans.annual.key}
-                                className={`relative flex flex-col rounded-3xl border p-5 sm:p-7 ${pack.highlighted
+                                className={`relative flex flex-col rounded-3xl border p-5 sm:p-7 lg:p-5 xl:p-7 ${pack.highlighted
                                     ? 'border-slate-800 bg-dark text-white shadow-xl shadow-slate-900/15'
                                     : 'border-slate-200 bg-white text-dark shadow-sm'}`}
                             >
@@ -66,7 +75,7 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
                                 </p>
 
                                 <div className="my-6" aria-live="polite" aria-atomic="true">
-                                    <p className="text-3xl font-black tracking-tight tabular-nums xl:text-4xl">
+                                    <p key={period} className="sojif-reveal text-3xl font-black tracking-tight tabular-nums xl:text-4xl">
                                         {t('billing.amount', { amount: format.number(amount) })}
                                     </p>
                                     <p className={`mt-1 text-sm ${pack.highlighted ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -90,7 +99,7 @@ export default function PricingSection({ showHeading = true }: { showHeading?: b
                                     ))}
                                 </ul>
                                 <details className="mb-6 flex-1 border-t border-current/15 pt-3 text-sm">
-                                    <summary className="cursor-pointer font-semibold">{t('billing.details')}</summary>
+                                    <summary className="cursor-pointer py-2 font-semibold hover:underline underline-offset-4">{t('billing.details')}</summary>
                                 <ul className="mt-3 space-y-3">
                                     {Array.from({ length: pack.featuresCount }, (_, index) => index)
                                         .filter(index => !pack.summaryFeatures.some(feature => feature === index))

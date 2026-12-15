@@ -101,14 +101,14 @@ export default function ContactPageClient({ planKey }: { planKey?: string }) {
     ];
 
     return (
-        <div className="pt-20 lg:pt-24">
+        <div className="pt-20 xl:pt-28">
             {/* Header */}
-            <section className="bg-light-gray py-14 lg:py-20">
+            <section className="bg-light-gray py-7 lg:py-10">
                 <div className="container-custom text-center">
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-4xl sm:text-5xl font-bold text-dark mb-4"
+                        className="text-3xl sm:text-4xl font-bold text-dark mb-4"
                     >
                         {t('title')}
                     </motion.h1>
@@ -124,7 +124,7 @@ export default function ContactPageClient({ planKey }: { planKey?: string }) {
             </section>
 
             {/* Contact info + Form */}
-            <section className="bg-white py-12 lg:py-16">
+            <section className="bg-white py-6 lg:py-10">
                 <div className="container-custom">
                     <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
                         {/* Info column */}
@@ -215,14 +215,14 @@ export default function ContactPageClient({ planKey }: { planKey?: string }) {
 
                         {/* Form column */}
                         <div className="order-1 lg:order-2 lg:col-span-3">
-                            <div className="bg-light-gray rounded-2xl p-6 lg:p-8">
+                            <div className="bg-light-gray rounded-2xl p-4 sm:p-6 lg:p-8">
                                 <div className="mb-8">
                                     <h2 className="text-2xl font-bold text-dark">{t('formTitle')}</h2>
                                     <p className="text-sm text-neutral-gray mt-2">{t('formHint')}</p>
                                 </div>
 
                                 {planName && <p className="mb-5 rounded-xl bg-primary/10 px-4 py-3 text-sm font-semibold text-primary">{planSummary}</p>}
-                                <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+                                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                                     {/* Section: Director & Contact */}
                                     <div className="space-y-6">
                                         <h3 className="text-lg font-semibold text-dark border-b border-gray-100 pb-2">
@@ -236,7 +236,7 @@ export default function ContactPageClient({ planKey }: { planKey?: string }) {
                                                     {...register('firstName')}
                                                     autoComplete="given-name"
                                                     maxLength={50}
-                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm bg-white"
+                                                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-base bg-white"
                                                     placeholder={t('firstName')}
                                                 />
                                                 {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName.message}</p>}

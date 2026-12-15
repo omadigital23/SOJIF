@@ -134,7 +134,7 @@ export default function Header() {
                                     'text-[10px] tracking-wider uppercase transition-colors duration-300',
                                     isOverlay ? 'text-white/90 drop-shadow-sm' : 'text-primary font-semibold'
                                 )}>
-                                    {COMPANY.signature}
+                                    {t('hero.subtitle')}
                                 </div>
                             </div>
                         </Link>
@@ -189,7 +189,7 @@ export default function Header() {
                                                     animate={{ opacity: 1, y: 0, scale: 1 }}
                                                     exit={{ opacity: 0, y: 10, scale: 0.98 }}
                                                     transition={{ duration: 0.18, ease: "easeOut" }}
-                                                    className="absolute top-full left-0 mt-2 w-72 bg-white/95 backdrop-blur-md rounded-xl shadow-xl shadow-black/10 border border-gray-100 py-2 z-50 overflow-hidden ring-1 ring-black/5"
+                                                    className="absolute top-full left-0 w-72 bg-white/95 backdrop-blur-md rounded-xl shadow-xl shadow-black/10 border border-gray-100 py-2 z-50 overflow-hidden ring-1 ring-black/5"
                                                 >
                                                     {item.children.map((child) => {
                                                         const childActive = pathMatches(child.href, pathname);

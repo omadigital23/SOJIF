@@ -30,12 +30,12 @@ export default function DepartmentsGrid() {
     const tCommon = useTranslations('common');
 
     return (
-        <section id="expertises" className="scroll-mt-24 section-padding bg-light-gray relative">
+        <section id="expertises" className="scroll-mt-24 py-14 lg:py-20 bg-light-gray relative">
             <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-[0.03]" />
 
             <div className="container-custom relative z-10">
                 {/* Heading */}
-                <div className="text-center max-w-3xl mx-auto mb-20">
+                <div className="text-center max-w-3xl mx-auto mb-10">
                     <motion.div
                         initial={false}
                         whileInView={{ opacity: 1, y: 0 }}

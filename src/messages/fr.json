@@ -43,19 +43,6 @@
             "diagnostic": "Diagnostic initial offert",
             "plan": "Plan d'action priorisé"
         },
-        "slider": {
-            "0": "Accompagnement juridique sur mesure pour sécuriser vos affaires.",
-            "1": "Optimisation fiscale et audit rigoureux pour votre croissance.",
-            "2": "Gestion stratégique des talents et conformité RH.",
-            "3": "Conseils avisés pour structurer et développer votre entreprise.",
-            "4": "Solutions digitales innovantes pour moderniser vos processus.",
-            "5": "Recrutement de profils qualifiés pour renforcer vos équipes."
-        },
-        "labels": {
-            "legal": "Expertise Juridique",
-            "audit": "Audit Fiscal",
-            "hr": "Gestion RH"
-        },
         "stats": {
             "departmentsValue": "6",
             "clientsValue": "15+",
@@ -64,13 +51,35 @@
             "clients": "Clients Satisfaits",
             "support": "Support"
         },
-        "whatsappMessage": "Bonjour SOJIF Consulting, je souhaite planifier un diagnostic gratuit."
+        "whatsappMessage": "Bonjour SOJIF Consulting, je souhaite planifier un diagnostic gratuit.",
+        "preview": {
+            "label": "Exemples de diagnostic",
+            "title": "Que voulez-vous clarifier ?",
+            "legal": {
+                "label": "Droit",
+                "question": "Mes contrats sont-ils à jour ?",
+                "action": "Nous examinons les contrats en cours et repérons les clauses à revoir avant le prochain renouvellement.",
+                "result": "Liste des clauses à vérifier"
+            },
+            "audit": {
+                "label": "Fiscalité",
+                "question": "Quelles échéances dois-je anticiper ?",
+                "action": "Nous recensons les déclarations à préparer et les pièces à réunir pour chaque échéance.",
+                "result": "Calendrier des déclarations"
+            },
+            "hr": {
+                "label": "RH",
+                "question": "Comment préparer ma prochaine paie ?",
+                "action": "Nous passons en revue les absences, les nouvelles embauches et les éléments variables du mois.",
+                "result": "Liste des éléments de paie à valider"
+            }
+        }
     },
     "home": {
-        "departmentsTitle": "Nos 6 Départements d'Excellence",
+        "departmentsTitle": "Nos domaines d’expertise",
         "departmentsLabel": "Nos Pôles d'Expertise",
         "departmentsSubtitle": "Une expertise pluridisciplinaire au service de votre réussite",
-        "pricingTitle": "OFFRES D'ABONNEMENT",
+        "pricingTitle": "Nos abonnements",
         "pricingLabel": "Nos Offres",
         "pricingSubtitle": "Accompagnement 360° : Juridique, Fiscal, Comptabilité & RH",
         "pricingTerms": "Formules annuelles et 6 mois | Condition : 50% d'acompte à la signature.",
@@ -78,7 +87,7 @@
             "label": "Notre méthode",
             "title": "Ce que vous apporte le diagnostic",
             "desc": "On commence par un échange sur votre situation. Puis nous identifions vos priorités et vous proposons les prochaines étapes.",
-            "cta": "Recevoir un cadrage",
+            "cta": "Demander un diagnostic gratuit",
             "metrics": {
                 "0": {
                     "value": "24h",
@@ -110,12 +119,12 @@
                     "meta": "Décision à préparer · semaine 3"
                 }
             },
-            "checklistLabel": "Contrôles inclus",
-            "checklistTitle": "Lecture 360°",
+            "checklistLabel": "À la fin du diagnostic",
+            "checklistTitle": "Vos priorités",
             "checks": {
-                "0": "Priorités classées par risque et urgence.",
-                "1": "Obligations clés rattachées au bon pôle d'expertise.",
-                "2": "Prochaine action proposée : conseil, abonnement ou projet dédié."
+                "0": "Les points à traiter en premier.",
+                "1": "Les documents à préparer.",
+                "2": "Les décisions à prendre et le calendrier proposé."
             },
             "noteLabel": "Positionnement cabinet",
             "note": "SOJIF relie droit, finance, RH et digitalisation dans un même cadrage, pour éviter les décisions isolées."
@@ -306,6 +315,12 @@
                 "company": "AgriTech Sahel",
                 "content": "De la digitalisation de nos processus à la création de notre plateforme e-commerce, SOJIF a été un partenaire technique et stratégique exceptionnel."
             }
+        },
+        "team": {
+            "label": "Le cabinet",
+            "title": "Une équipe à Dakar pour vous accompagner",
+            "description": "Vous préparez une embauche ou créez une société ? Notre équipe réunit les compétences juridiques, comptables et RH nécessaires pour organiser vos démarches.",
+            "link": "Découvrir le cabinet"
         }
     },
     "about": {

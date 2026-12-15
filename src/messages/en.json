@@ -43,19 +43,6 @@
             "diagnostic": "Free initial diagnostic",
             "plan": "Prioritized action plan"
         },
-        "slider": {
-            "0": "Custom legal support to secure your business.",
-            "1": "Tax optimization and rigorous audit for your growth.",
-            "2": "Strategic talent management and HR compliance.",
-            "3": "Expert advice to structure and develop your company.",
-            "4": "Innovative digital solutions to modernize your processes.",
-            "5": "Recruitment of qualified profiles to strengthen your teams."
-        },
-        "labels": {
-            "legal": "Legal Expertise",
-            "audit": "Tax Audit",
-            "hr": "HR Management"
-        },
         "stats": {
             "departmentsValue": "6",
             "clientsValue": "15+",
@@ -64,13 +51,35 @@
             "clients": "Satisfied Clients",
             "support": "Support"
         },
-        "whatsappMessage": "Hello SOJIF Consulting, I would like to arrange a free diagnostic."
+        "whatsappMessage": "Hello SOJIF Consulting, I would like to arrange a free diagnostic.",
+        "preview": {
+            "label": "Sample assessments",
+            "title": "What would you like to clarify?",
+            "legal": {
+                "label": "Legal",
+                "question": "Are my contracts up to date?",
+                "action": "We review current contracts and identify clauses that need attention before renewal.",
+                "result": "Contract review checklist"
+            },
+            "audit": {
+                "label": "Tax",
+                "question": "Which deadlines should I plan for?",
+                "action": "We identify upcoming filings and the documents you need for each deadline.",
+                "result": "Tax filing calendar"
+            },
+            "hr": {
+                "label": "HR",
+                "question": "How do I prepare for the next payroll?",
+                "action": "We review absences, new hires and changes to pay for the month.",
+                "result": "Payroll checklist"
+            }
+        }
     },
     "home": {
-        "departmentsTitle": "Our 6 Departments of Excellence",
+        "departmentsTitle": "Our areas of expertise",
         "departmentsLabel": "Our Areas of Expertise",
         "departmentsSubtitle": "Multidisciplinary expertise serving your success",
-        "pricingTitle": "Subscription Offers",
+        "pricingTitle": "Our subscription plans",
         "pricingLabel": "Our Offers",
         "pricingSubtitle": "Packages tailored to every stage of your development",
         "pricingTerms": "Annual and 6-month plans | Condition: 50% deposit upon signing.",
@@ -78,7 +87,7 @@
             "label": "How we work",
             "title": "What you get from the diagnostic",
             "desc": "We start with a conversation about your situation, then identify your priorities and recommend the next steps.",
-            "cta": "Get a first scope",
+            "cta": "Request a free diagnostic",
             "metrics": {
                 "0": {
                     "value": "24h",
@@ -110,12 +119,12 @@
                     "meta": "Decision to prepare · week 3"
                 }
             },
-            "checklistLabel": "Included checks",
-            "checklistTitle": "360° review",
+            "checklistLabel": "After the assessment",
+            "checklistTitle": "Your priorities",
             "checks": {
-                "0": "Priorities ranked by risk and urgency.",
-                "1": "Key obligations assigned to the right expertise team.",
-                "2": "Recommended next action: advice, subscription or dedicated project."
+                "0": "What to address first.",
+                "1": "Which documents to prepare.",
+                "2": "Decisions to make and a suggested timeline."
             },
             "noteLabel": "Firm positioning",
             "note": "SOJIF connects law, finance, HR and digitalization in one scope, so business decisions are not handled in isolation."
@@ -306,6 +315,12 @@
                 "company": "AgriTech Sahel",
                 "content": "From the digitalization of our processes to the creation of our e-commerce platform, SOJIF has been an exceptional technical and strategic partner."
             }
+        },
+        "team": {
+            "label": "Our firm",
+            "title": "A team in Dakar to support you",
+            "description": "Hiring someone or setting up a company? Our team brings together legal, accounting and HR expertise to help you plan each step.",
+            "link": "Meet the firm"
         }
     },
     "about": {

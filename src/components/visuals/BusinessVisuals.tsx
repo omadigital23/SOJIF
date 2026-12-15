@@ -28,7 +28,6 @@ import {
     TrendingUp,
     UserPlus,
     Users,
-    Workflow,
 } from 'lucide-react';
 
 type DepartmentSlug = 'droit' | 'fiscalite' | 'rh' | 'conseil' | 'digitalisation' | 'recrutement';
@@ -148,33 +147,33 @@ export function HeroMotionVisual() {
     const [selected, setSelected] = useState<(typeof diagnosticTopics)[number]['key']>(diagnosticTopics[0].key);
 
     return (
-        <section aria-label={t('preview.title')} className="rounded-3xl border border-white/15 bg-white/5 p-6 text-white shadow-2xl shadow-slate-950/20 xl:p-8">
-            <div className="mb-6 flex items-center gap-4">
-                <Image src="/images/sojif-mark.png" alt="" width={48} height={48} className="rounded-xl" />
+        <section aria-label={t('preview.title')} className="rounded-3xl border border-white/15 bg-white/5 p-4 sm:p-6 text-white shadow-2xl shadow-slate-950/20 xl:p-8">
+            <div className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
+                <Image src="/images/sojif-mark.png" alt="" width={48} height={48} className="hidden rounded-xl sm:block" />
                 <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-200">{t('preview.label')}</p>
-                    <h2 className="mt-1 text-2xl font-bold">{t('preview.title')}</h2>
+                    <h2 className="mt-1 text-xl font-bold sm:text-2xl">{t('preview.title')}</h2>
                 </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid auto-cols-fr grid-flow-col gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                 {diagnosticTopics.map(({ key, icon: Icon, tone }) => (
                     <button
                         key={key}
                         type="button"
                         aria-pressed={selected === key}
                         onClick={() => setSelected(key)}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-3 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-blue-300 aria-pressed:bg-blue-500/25"
+                        className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-white/15 px-1 sm:gap-2 sm:px-3 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-blue-300 aria-pressed:bg-blue-500/25"
                     >
-                        <Icon className={`size-4 ${tone}`} aria-hidden="true" />
+                        <Icon className={`hidden size-4 shrink-0 min-[390px]:block ${tone}`} aria-hidden="true" />
                         {t(`preview.${key}.label`)}
                     </button>
                 ))}
             </div>
-            <div aria-live="polite" aria-atomic="true" className="mt-5 rounded-2xl bg-white p-6 text-dark">
+            <div aria-live="polite" aria-atomic="true" className="mt-3 rounded-2xl bg-white p-4 text-dark sm:mt-5 sm:p-6">
                 <div key={selected} className="sojif-reveal">
-                    <h3 className="text-xl font-bold">{t(`preview.${selected}.question`)}</h3>
-                    <p className="mt-3 leading-relaxed text-slate-600">{t(`preview.${selected}.action`)}</p>
-                    <p className="mt-5 flex items-center gap-2 border-t border-slate-200 pt-4 text-sm font-semibold text-primary">
+                    <h3 className="text-lg font-bold sm:text-xl">{t(`preview.${selected}.question`)}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">{t(`preview.${selected}.action`)}</p>
+                    <p className="mt-3 flex items-center gap-2 border-t border-slate-200 pt-3 sm:mt-5 sm:pt-4 text-sm font-semibold text-primary">
                         <FileCheck2 className="size-5 shrink-0" aria-hidden="true" />
                         {t(`preview.${selected}.result`)}
                     </p>

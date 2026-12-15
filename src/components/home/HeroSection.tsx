@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight, Shield } from 'lucide-react';
 import { COMPANY } from '@/lib/constants';
@@ -30,46 +29,26 @@ export default function HeroSection() {
             />
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-dark/80 to-transparent" />
 
-            <div className="container-custom relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div className="container-custom relative z-10 grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
                 <div className="max-w-3xl">
                     {/* Badge */}
-                    <motion.div
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-primary-400 text-sm font-medium mb-6"
-                    >
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-primary-400 text-sm font-medium mb-6">
                         <Shield className="w-4 h-4" />
                         <span>{t('subtitle')}</span>
-                    </motion.div>
+                    </div>
 
                     {/* Title */}
-                    <motion.h1
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.06] mb-6"
-                    >
+                    <h1 className="text-4xl sm:text-6xl lg:text-[clamp(3.375rem,5vw,4rem)] text-balance font-black text-white leading-[1.06] mb-6">
                         {t('title')}
-                    </motion.h1>
+                    </h1>
 
                     {/* Subtitle */}
-                    <motion.p
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-xl mb-7"
-                    >
+                    <p className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-xl mb-7">
                         {t('description')}
-                    </motion.p>
+                    </p>
 
                     {/* CTAs */}
-                    <motion.div
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex flex-col sm:flex-row sm:flex-wrap gap-4"
-                    >
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
                         <Link
                             href="/contact"
                             className="btn-primary text-base gap-2 group"
@@ -92,19 +71,14 @@ export default function HeroSection() {
                         >
                             {t('cta2')}
                         </Link>
-                    </motion.div>
+                    </div>
 
                 </div>
 
                 {/* Right Visual */}
-                <motion.div
-                    initial={false}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1, delay: 0.2 }}
-                    className="hidden lg:block"
-                >
+                <div className="w-full min-w-0 max-w-3xl">
                     <HeroMotionVisual />
-                </motion.div>
+                </div>
             </div>
         </section>
     );
